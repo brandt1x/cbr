@@ -1,0 +1,62 @@
+<UserControl x:Class="FleetOps.Views.VehiclesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="1.1*" />
+      <ColumnDefinition Width="0.9*" />
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,12,0">
+      <StackPanel>
+        <DockPanel Margin="0,0,0,10">
+          <TextBlock FontSize="18" FontWeight="SemiBold" Text="Vehicles" />
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Command="{Binding RefreshCommand}" Content="Refresh" />
+            <Button Command="{Binding ExportCommand}" Content="Export CSV" />
+          </StackPanel>
+        </DockPanel>
+        <DataGrid ItemsSource="{Binding Vehicles}" SelectedItem="{Binding SelectedVehicle}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+            <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="140" />
+            <DataGridTextColumn Header="Capacity" Binding="{Binding Capacity}" Width="100" />
+            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+      <StackPanel>
+        <TextBlock FontSize="18" FontWeight="SemiBold" Text="Vehicle Editor" />
+        <WrapPanel Margin="0,8,0,10">
+          <Button Command="{Binding NewCommand}" Content="New Vehicle" />
+          <Button Command="{Binding SaveCommand}" Content="Save" />
+          <Button Style="{StaticResource DangerButtonStyle}" Command="{Binding DeleteCommand}" Content="Delete" />
+        </WrapPanel>
+
+        <TextBlock Text="Name" />
+        <TextBox Text="{Binding SelectedVehicle.Name, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Text="Type" />
+        <ComboBox ItemsSource="{Binding VehicleTypes}"
+                  SelectedItem="{Binding SelectedVehicle.Type, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Text="Capacity" />
+        <TextBox Text="{Binding SelectedVehicle.Capacity, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Text="Status" />
+        <ComboBox ItemsSource="{Binding VehicleStatuses}"
+                  SelectedItem="{Binding SelectedVehicle.Status, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Text="Notes" />
+        <TextBox Height="140"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 Text="{Binding SelectedVehicle.Notes, UpdateSourceTrigger=PropertyChanged}" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

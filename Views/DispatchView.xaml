@@ -1,0 +1,100 @@
+<UserControl x:Class="FleetOps.Views.DispatchView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Border Style="{StaticResource CardBorderStyle}">
+      <WrapPanel>
+        <TextBlock VerticalAlignment="Center" Margin="0,4,8,10" Text="Date" />
+        <DatePicker Width="150" SelectedDate="{Binding SelectedDate}" />
+        <TextBlock VerticalAlignment="Center" Margin="12,4,8,10" Text="Driver" />
+        <ComboBox Width="180"
+                  ItemsSource="{Binding Drivers}"
+                  DisplayMemberPath="Name"
+                  SelectedItem="{Binding SelectedDriverFilter}" />
+        <TextBlock VerticalAlignment="Center" Margin="12,4,8,10" Text="Vehicle" />
+        <ComboBox Width="180"
+                  ItemsSource="{Binding Vehicles}"
+                  DisplayMemberPath="Name"
+                  SelectedItem="{Binding SelectedVehicleFilter}" />
+        <Button Command="{Binding RefreshCommand}" Content="Refresh" />
+        <Button Command="{Binding ExportCommand}" Content="Export CSV" />
+      </WrapPanel>
+    </Border>
+
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1.3*" />
+        <ColumnDefinition Width="0.9*" />
+      </Grid.ColumnDefinitions>
+
+      <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,12,0">
+        <StackPanel>
+          <TextBlock Margin="0,0,0,10" FontSize="18" FontWeight="SemiBold" Text="Calendar Board" />
+          <DataGrid ItemsSource="{Binding FilteredTrips}" SelectedItem="{Binding SelectedTrip}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Trip" Binding="{Binding Title}" Width="*" />
+              <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="*" />
+              <DataGridTextColumn Header="Start" Binding="{Binding StartTime, StringFormat=g}" Width="150" />
+              <DataGridTextColumn Header="End" Binding="{Binding EndTime, StringFormat=g}" Width="150" />
+              <DataGridTextColumn Header="Driver" Binding="{Binding DriverName}" Width="130" />
+              <DataGridTextColumn Header="Vehicle" Binding="{Binding VehicleName}" Width="130" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+        <StackPanel>
+          <TextBlock FontSize="18" FontWeight="SemiBold" Text="Assignment Panel" />
+          <TextBlock Margin="0,8,0,0" Text="Trip Title" />
+          <TextBox Text="{Binding SelectedTrip.Title, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Driver" />
+          <ComboBox ItemsSource="{Binding Drivers}"
+                    DisplayMemberPath="Name"
+                    SelectedValuePath="Id"
+                    SelectedValue="{Binding SelectedTrip.DriverId, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Vehicle" />
+          <ComboBox ItemsSource="{Binding Vehicles}"
+                    DisplayMemberPath="Name"
+                    SelectedValuePath="Id"
+                    SelectedValue="{Binding SelectedTrip.VehicleId, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Status" />
+          <TextBox Text="{Binding SelectedTrip.Status, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Notes" />
+          <TextBox Height="120"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   Text="{Binding SelectedTrip.Notes, UpdateSourceTrigger=PropertyChanged}" />
+
+          <Button Command="{Binding SaveAssignmentsCommand}" Content="Save Assignment" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0">
+      <StackPanel>
+        <TextBlock Margin="0,0,0,10" FontSize="18" FontWeight="SemiBold" Text="Detected Conflicts" />
+        <DataGrid ItemsSource="{Binding Conflicts}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Type" Binding="{Binding ResourceType}" Width="100" />
+            <DataGridTextColumn Header="Resource" Binding="{Binding ResourceName}" Width="140" />
+            <DataGridTextColumn Header="Trip A" Binding="{Binding TripA}" Width="*" />
+            <DataGridTextColumn Header="Trip B" Binding="{Binding TripB}" Width="*" />
+            <DataGridTextColumn Header="When" Binding="{Binding TimeRange}" Width="180" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

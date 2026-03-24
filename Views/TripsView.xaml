@@ -1,0 +1,97 @@
+<UserControl x:Class="FleetOps.Views.TripsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="1.25*" />
+      <ColumnDefinition Width="0.95*" />
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,12,0">
+      <StackPanel>
+        <DockPanel Margin="0,0,0,10">
+          <TextBlock FontSize="18" FontWeight="SemiBold" Text="Trips" />
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Command="{Binding RefreshCommand}" Content="Refresh" />
+            <Button Command="{Binding ExportCommand}" Content="Export CSV" />
+          </StackPanel>
+        </DockPanel>
+
+        <DataGrid ItemsSource="{Binding Trips}" SelectedItem="{Binding SelectedTrip}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*" />
+            <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="*" />
+            <DataGridTextColumn Header="Start" Binding="{Binding StartTime, StringFormat=g}" Width="150" />
+            <DataGridTextColumn Header="Driver" Binding="{Binding DriverName}" Width="120" />
+            <DataGridTextColumn Header="Vehicle" Binding="{Binding VehicleName}" Width="120" />
+            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <TextBlock FontSize="18" FontWeight="SemiBold" Text="Trip Editor" />
+          <WrapPanel Margin="0,8,0,10">
+            <Button Command="{Binding NewCommand}" Content="New Trip" />
+            <Button Command="{Binding SaveCommand}" Content="Save" />
+            <Button Style="{StaticResource DangerButtonStyle}" Command="{Binding DeleteCommand}" Content="Delete" />
+          </WrapPanel>
+
+          <TextBlock Text="Title" />
+          <TextBox Text="{Binding SelectedTrip.Title, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Customer" />
+          <ComboBox ItemsSource="{Binding Customers}"
+                    DisplayMemberPath="DisplayName"
+                    SelectedValuePath="Id"
+                    SelectedValue="{Binding SelectedTrip.CustomerId, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Start (yyyy-MM-dd HH:mm)" />
+          <TextBox Text="{Binding SelectedTrip.StartTimeText, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="End (yyyy-MM-dd HH:mm)" />
+          <TextBox Text="{Binding SelectedTrip.EndTimeText, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Origin" />
+          <TextBox Text="{Binding SelectedTrip.Origin, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Destination" />
+          <TextBox Text="{Binding SelectedTrip.Destination, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Driver" />
+          <ComboBox ItemsSource="{Binding Drivers}"
+                    DisplayMemberPath="Name"
+                    SelectedValuePath="Id"
+                    SelectedValue="{Binding SelectedTrip.DriverId, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Vehicle" />
+          <ComboBox ItemsSource="{Binding Vehicles}"
+                    DisplayMemberPath="Name"
+                    SelectedValuePath="Id"
+                    SelectedValue="{Binding SelectedTrip.VehicleId, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Status" />
+          <ComboBox ItemsSource="{Binding Statuses}"
+                    SelectedItem="{Binding SelectedTrip.Status, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Stops (one per line)" />
+          <TextBox Height="100"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   Text="{Binding StopLines, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Notes" />
+          <TextBox Height="110"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   Text="{Binding SelectedTrip.Notes, UpdateSourceTrigger=PropertyChanged}" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

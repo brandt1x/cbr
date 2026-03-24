@@ -1,0 +1,83 @@
+<UserControl x:Class="FleetOps.Views.DriversView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Grid Margin="0,0,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1.1*" />
+        <ColumnDefinition Width="0.9*" />
+      </Grid.ColumnDefinitions>
+
+      <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,12,0">
+        <StackPanel>
+          <DockPanel Margin="0,0,0,10">
+            <TextBlock FontSize="18" FontWeight="SemiBold" Text="Drivers" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+              <Button Command="{Binding RefreshCommand}" Content="Refresh" />
+              <Button Command="{Binding ExportCommand}" Content="Export CSV" />
+            </StackPanel>
+          </DockPanel>
+          <DataGrid ItemsSource="{Binding Drivers}" SelectedItem="{Binding SelectedDriver}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+              <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="140" />
+              <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="180" />
+              <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+        <StackPanel>
+          <TextBlock FontSize="18" FontWeight="SemiBold" Text="Driver Editor" />
+          <WrapPanel Margin="0,8,0,10">
+            <Button Command="{Binding NewCommand}" Content="New Driver" />
+            <Button Command="{Binding SaveCommand}" Content="Save" />
+            <Button Style="{StaticResource DangerButtonStyle}" Command="{Binding DeleteCommand}" Content="Delete" />
+          </WrapPanel>
+
+          <TextBlock Text="Name" />
+          <TextBox Text="{Binding SelectedDriver.Name, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Phone" />
+          <TextBox Text="{Binding SelectedDriver.Phone, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Email" />
+          <TextBox Text="{Binding SelectedDriver.Email, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Status" />
+          <ComboBox ItemsSource="{Binding DriverStatuses}"
+                    SelectedItem="{Binding SelectedDriver.Status, UpdateSourceTrigger=PropertyChanged}" />
+
+          <TextBlock Text="Notes" />
+          <TextBox Height="120"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   Text="{Binding SelectedDriver.Notes, UpdateSourceTrigger=PropertyChanged}" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
+      <StackPanel>
+        <TextBlock Margin="0,0,0,10" FontSize="18" FontWeight="SemiBold" Text="Driver Schedule" />
+        <DataGrid ItemsSource="{Binding DriverSchedule}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Trip" Binding="{Binding Title}" Width="*" />
+            <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="*" />
+            <DataGridTextColumn Header="Start" Binding="{Binding StartTime, StringFormat=g}" Width="150" />
+            <DataGridTextColumn Header="End" Binding="{Binding EndTime, StringFormat=g}" Width="150" />
+            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

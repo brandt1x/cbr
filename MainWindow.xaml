@@ -1,0 +1,135 @@
+<Window x:Class="FleetOps.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FleetOps"
+        Width="1440"
+        Height="920"
+        MinWidth="1200"
+        MinHeight="760"
+        WindowStartupLocation="CenterScreen">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="240" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
+      <DockPanel Margin="18">
+        <StackPanel DockPanel.Dock="Top">
+          <TextBlock FontSize="24" FontWeight="SemiBold" Foreground="White" Text="FleetOps" />
+          <TextBlock Margin="0,4,0,18" Foreground="#B6C2D1" Text="Offline fleet and dispatch desk" />
+        </StackPanel>
+
+        <ItemsControl ItemsSource="{Binding NavigationItems}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Button Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                      CommandParameter="{Binding Key}"
+                      Style="{StaticResource SidebarButtonStyle}">
+                <Button.Style>
+                  <Style TargetType="Button" BasedOn="{StaticResource SidebarButtonStyle}">
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                        <Setter Property="Background" Value="#1E40AF" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </Button.Style>
+                <TextBlock Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                           FontWeight="SemiBold"
+                           Text="{Binding Label}" />
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Border DockPanel.Dock="Bottom"
+                Margin="0,16,0,0"
+                Padding="12"
+                Background="#172554"
+                CornerRadius="12">
+          <StackPanel>
+            <TextBlock Foreground="White" FontWeight="SemiBold" Text="Local Database" />
+            <TextBlock Margin="0,4,0,0"
+                       Foreground="#BFDBFE"
+                       FontSize="12"
+                       Text="{Binding DatabaseLocation}"
+                       TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Column="1" Margin="24">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <Border Style="{StaticResource CardBorderStyle}" Padding="18" Margin="0,0,0,16">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="360" />
+          </Grid.ColumnDefinitions>
+
+          <StackPanel>
+            <TextBlock FontSize="28" FontWeight="SemiBold" Text="{Binding CurrentPageTitle}" />
+            <TextBlock Margin="0,6,0,0"
+                       Foreground="{StaticResource MutedTextBrush}"
+                       Text="Portable, offline-first fleet operations workspace." />
+          </StackPanel>
+
+          <StackPanel Grid.Column="1">
+            <DockPanel>
+              <TextBox Width="250"
+                       Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+              <Button Width="90"
+                      Margin="10,4,0,10"
+                      Command="{Binding SearchCommand}"
+                      Content="Search" />
+            </DockPanel>
+            <Border Visibility="{Binding HasSearchResults, Converter={StaticResource BoolToVisibilityConverter}}"
+                    Padding="10"
+                    Background="#FFF8FAFC"
+                    BorderBrush="{StaticResource BorderBrushLight}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+              <ItemsControl ItemsSource="{Binding SearchResults}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Padding="0,5">
+                      <StackPanel>
+                        <TextBlock FontWeight="SemiBold" Text="{Binding Title}" />
+                        <TextBlock Foreground="{StaticResource MutedTextBrush}"
+                                   FontSize="12"
+                                   Text="{Binding Module}" />
+                        <TextBlock Foreground="{StaticResource MutedTextBrush}"
+                                   FontSize="12"
+                                   Text="{Binding Subtitle}" />
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <ContentControl Content="{Binding CurrentViewModel}" />
+      </ScrollViewer>
+
+      <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0,16,0,0" Padding="12">
+        <DockPanel>
+          <TextBlock FontWeight="SemiBold" Text="Status" />
+          <TextBlock Margin="12,0,0,0"
+                     Foreground="{StaticResource MutedTextBrush}"
+                     Text="{Binding StatusMessage}" />
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

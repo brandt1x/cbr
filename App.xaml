@@ -1,0 +1,44 @@
+<Application x:Class="FleetOps.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="clr-namespace:FleetOps.ViewModels"
+             xmlns:views="clr-namespace:FleetOps.Views">
+  <Application.StartupUri>MainWindow.xaml</Application.StartupUri>
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Resources/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+
+      <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+
+      <DataTemplate DataType="{x:Type viewModels:DashboardViewModel}">
+        <views:DashboardView />
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type viewModels:QuotesViewModel}">
+        <views:QuotesView />
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type viewModels:CustomersViewModel}">
+        <views:CustomersView />
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type viewModels:DispatchViewModel}">
+        <views:DispatchView />
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type viewModels:TripsViewModel}">
+        <views:TripsView />
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type viewModels:DriversViewModel}">
+        <views:DriversView />
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type viewModels:VehiclesViewModel}">
+        <views:VehiclesView />
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type viewModels:InvoicesViewModel}">
+        <views:InvoicesView />
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type viewModels:SettingsViewModel}">
+        <views:SettingsView />
+      </DataTemplate>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
